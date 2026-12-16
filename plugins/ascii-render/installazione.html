@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installazione di HD ASCII Render v0.5.0 per Houdini · HIDEDESIGN</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6f4ef;--muted:#bcbbbb;--line:#393939;--accent:#ff662f;--mono:Consolas,monospace}
+body{background:#121313;color:var(--ink);margin:0;font:17px/1.58 Arial,sans-serif}
+.wrap{width:min(1120px,90%);margin:auto}
+header,footer,.brand,.actions{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header,footer{padding:24px 0;font-size:15px}
+.brand{gap:10px;font-weight:900;letter-spacing:-.04em;text-decoration:none;font-size:19px}
+a{color:inherit;text-underline-offset:5px}
+a:hover,summary:hover,svg,.tag{color:var(--accent)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+.hero,section{border-block-start:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:5%;padding:44px 0}
+.hero{grid-template-columns:2fr 1fr;padding-block:clamp(44px,7vw,100px);align-items:center}
+.tag,code,pre{font:15px/1.5 var(--mono)}
+.tag{text-transform:uppercase;letter-spacing:.08em}
+h1,h2,h3{margin:0;line-height:1.04;letter-spacing:-.05em}
+h1{font-size:clamp(38px,7.8vw,95px);margin:18px 0 32px}
+h2{font-size:clamp(30px,3vw,42px);margin-top:10px}
+h3{font-size:23px;margin-top:26px;letter-spacing:-.02em}
+h3:first-child,p:first-child{margin-top:0}
+p,ul{color:var(--muted);margin:12px 0}
+strong,code{color:var(--ink)}
+code{overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#202121;padding:16px}
+.actions{justify-content:flex-start;gap:24px}
+.button{background:var(--accent);color:#121313;font-weight:bold;text-decoration:none;padding:14px 22px}
+.button:hover{background:var(--ink);color:#121313}
+aside{border-left:2px solid var(--accent);padding-left:24px}
+ul{padding-left:20px}
+details,footer{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:bold}
+details p{margin:0 0 20px}
+@media(max-width:760px){.hero,section{grid-template-columns:1fr;gap:24px;padding:32px 0}header{font-size:14px}.brand{font-size:16px}body{font-size:16px}}
+@media print{:root{--ink:black;--muted:#333;--accent:#333}body,pre{background:white}.actions{display:none}section{display:block;padding:18px 0}h2{margin-bottom:20px}details::details-content{content-visibility:visible}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<a href="../../" class="brand"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M16 0V32M0 16H32M5 5L27 27M5 27L27 5"/></svg>HIDEDESIGN</a>
+<a href="index.html">Guarda il trailer ↗</a>
+</header>
+<main>
+<div class="hero">
+<div>
+<div class="tag">Installazione / v0.5.0</div>
+<h1>HD ASCII<br>Render</h1>
+<div class="actions"><a class="button" href="HD_ASCII_RENDER_latest.zip" download="HD_ASCII_RENDER_v0.5.0.zip">Scarica lo ZIP ↓</a><a href="guida.html">Manuale completo ↗</a><a href="#prova">Primo render</a></div>
+</div>
+<aside><strong>Windows x64 · Houdini 22.0</strong>
+<p>Versione testata su Houdini 22.0.508. I moduli compilati richiedono Python 3.13 nell’ambiente di Houdini.</p>
+<p>Il rendering usa NumPy, Pillow e il font Consolas Bold. Il pannello IPR richiede PySide6.</p></aside>
+</div>
+<section>
+<div><span class="tag">01 / Archivio</span><h2>Estrai lo ZIP</h2></div>
+<div>
+<p>Salva la scena e chiudi Houdini. In Esplora file fai clic destro su <code>HD_ASCII_RENDER_v0.5.0.zip</code> e scegli <strong>Estrai tutto</strong>. Scegli una destinazione permanente.</p>
+<p>Apri la cartella estratta <code>HD_ASCII_RENDER</code>. Mantieni insieme l’installer e le cartelle <code>scripts</code>, <code>toolbar</code> e <code>python_panels</code>. Houdini caricherà il plug-in direttamente da qui.</p>
+<details><summary>Come verifico l’integrità dello ZIP?</summary>
+<p>Apri PowerShell nella cartella del download ed esegui il comando seguente prima di avviare l’installer.</p>
+<pre><code>Get-FileHash .\HD_ASCII_RENDER_v0.5.0.zip -Algorithm SHA256</code></pre>
+<p>Confronta il campo <strong>Hash</strong> con il valore SHA-256 qui sotto. Se i valori differiscono, interrompi l’installazione e scarica di nuovo l’archivio.</p>
+<pre><code>d51cb020a7cdc1f5e1a1a49e212bf3b282ebb07f3089fbed68890befa2f6f828</code></pre>
+</details>
+</div>
+</section>
+<section>
+<div><span class="tag">02 / Houdini</span><h2>Attiva il plug-in</h2></div>
+<div>
+<h3>Avvia install.cmd</h3>
+<p>Fai doppio clic su <code>install.cmd</code> nella cartella estratta. L’installer cerca <code>hython.exe</code> tramite la variabile <code>HFS</code>, poi nelle installazioni standard di Houdini 22.0 in Program Files.</p>
+<p>Lo script crea o sostituisce <code>packages/HD_ASCII_RENDER.json</code> nelle preferenze del tuo utente Houdini. Il file registra il percorso della cartella estratta.</p>
+<details><summary>Ho più versioni di Houdini o un percorso personalizzato</summary>
+<p>Apri <strong>Houdini Command Line Tools</strong> della versione 22.0 con Python 3.13 che vuoi usare. Entra nella cartella estratta con <code>cd /d</code> seguito dal percorso tra virgolette. Avvia l’installer compilato con questo comando.</p>
+<pre><code>hython.exe install.pyc</code></pre>
+<p>Il comando stampa il percorso del file JSON. Usa il Python di Houdini perché lo script importa il modulo <code>hou</code>.</p>
+</details>
+<h3>Mostra la shelf</h3>
+<p>Apri Houdini. Nella barra delle shelf scegli <strong>+ → Shelves → HD_ASCII_RENDER</strong>. Il pulsante <strong>ASCII ROP v0.5.0</strong> conferma la versione caricata.</p>
+</div>
+</section>
+<section id="prova">
+<div><span class="tag">03 / Verifica</span><h2>Primo render</h2></div>
+<div>
+<h3>Inquadra un torus</h3>
+<p>Crea un torus visibile e una camera in <code>/obj</code>. Guarda attraverso la camera e controlla che il torus sia in campo. Seleziona la camera e premi <strong>ASCII ROP v0.5.0</strong> nella shelf.</p>
+<h3>Apri l’anteprima</h3>
+<p>Nel nodo creato in <code>/out</code>, verifica <strong>Camera</strong> e <strong>Resolution</strong> in <strong>Rendering &amp; Output</strong>. Prova 1280 × 720. In <strong>Shading</strong> scegli <strong>Lighting → Manual</strong> e <strong>Shading Model → Basic Ascii</strong> per iniziare anche senza luci di scena.</p>
+<p>Premi <strong>Open ASCII IPR</strong>. Attiva <strong>Live</strong> e cambia <strong>Cell Size (px)</strong> per vedere come varia la dimensione dei caratteri. Puoi riaprire il pannello anche da <strong>+ → New Pane Tab Type → HD ASCII IPR</strong>.</p>
+<h3>Salva il fotogramma</h3>
+<p>Salva la scena. Nella sezione <strong>Output</strong> scegli PNG e un percorso scrivibile, ad esempio <code>$HIP/render/$OS.$F4.png</code>. Premi <strong>Render Current Frame</strong> e controlla l’immagine nella cartella di destinazione.</p>
+</div>
+</section>
+<section>
+<div><span class="tag">04 / Supporto</span><h2>Domande frequenti</h2></div>
+<div>
+<details><summary>La shelf o il pannello non compaiono</summary>
+<p>Nella Python Shell di Houdini esegui <code>print(hou.homeHoudiniDirectory())</code>. Nella sottocartella <code>packages</code> verifica che <code>HD_ASCII_RENDER.json</code> contenga il percorso attuale del plug-in. Se necessario ripeti il passaggio 02 con la versione corretta di Houdini e riavvia.</p></details>
+<details><summary>Compare un errore Python o del font</summary>
+<p>Nella Python Shell di Houdini verifica la versione e le dipendenze.</p>
+<pre><code>import sys
+print(sys.version)
+import numpy, PIL, PySide6
+from PIL import ImageFont
+print(ImageFont.truetype("consolab.ttf", 10))</code></pre>
+<p>Se compare <code>bad magic number</code>, verifica che Python sia 3.13. Se manca un modulo, controlla l’ambiente Python di Houdini. Se il font non si apre, verifica la presenza di Consolas Bold in Windows.</p></details>
+<details><summary>L’anteprima resta vuota o scura</summary>
+<p>Usa <strong>Pick Camera</strong>, verifica la visibilità della geometria e il flag di render sul nodo SOP. Attiva <strong>Live</strong> e premi <strong>Refresh scene</strong>. Con <strong>Scene Lights (Point)</strong> e nessuna luce OBJ attiva resta solo <strong>Ambient</strong>. Prova <strong>Manual</strong> per verificare l’inquadratura.</p></details>
+<details><summary>Serve una GPU dedicata?</summary>
+<p>Puoi renderizzare su CPU. OpenCL è opzionale per il glow. Per creare un MP4 serve anche <code>hffmpeg.exe</code> di Houdini con un encoder H.264 disponibile.</p></details>
+<details><summary>Come aggiorno o sposto il plug-in?</summary>
+<p>Chiudi Houdini. Estrai la nuova versione in una cartella separata oppure sposta l’intera cartella esistente. Esegui <code>install.cmd</code> dalla nuova posizione, riapri Houdini e verifica la versione sulla shelf. Per una scena esistente apri <strong>Open ASCII IPR</strong> dal ROP e salva una copia della scena.</p></details>
+<details><summary>Come rimuovo il plug-in?</summary>
+<p>Individua le preferenze con <code>print(hou.homeHoudiniDirectory())</code> nella Python Shell. Chiudi Houdini, rimuovi solo <code>HD_ASCII_RENDER.json</code> dalla sottocartella <code>packages</code> e riavvia. Conserva le scene e i render.</p></details>
+</div>
+</section>
+</main>
+<footer><a href="../../">HIDEDESIGN</a><a href="index.html">HD ASCII Render · Trailer ↗</a></footer>
+</div>
+</body>
+</html>
