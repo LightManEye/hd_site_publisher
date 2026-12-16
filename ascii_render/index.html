@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%23ff662f' stroke-width='4' d='M16 0V32M0 16H32M5 5L27 27M5 27L27 5'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HD ASCII Render 0.5.0 — Storyboard · HIDEDESIGN</title>
+<title>HD ASCII Render 0.6.0 — Storyboard · HIDEDESIGN</title>
 <style>
 *{box-sizing:border-box} :root{--accent:#ff662f;--line:#393939;--muted:#acaeae;--mono:Consolas,monospace;color-scheme:dark}
 body{background:#121313;color:#f6f4ef;margin:0;font:16px Arial,sans-serif}
@@ -62,9 +62,9 @@ footer{padding:24px 0 46px;border-top:1px solid var(--line);flex-wrap:wrap}
 #rays{color:var(--accent);display:block;margin:20px 0;font:16px var(--mono)}
 @media(max-width:900px){.compare{grid-template-columns:1fr}.switch{gap:12px}.switch .push{margin:0}.herohead{flex-wrap:wrap}}
 </style>
-<header><div class="logo"><svg viewBox="0 0 32 32" style="stroke-width:4"><path d="M16 0V32M0 16H32M5 5L27 27M5 27L27 5"/></svg><a href="../">HIDEDESIGN</a></div><small class="wide"> / &nbsp; STORYBOARD</small><a class="push" href="#indice">Scene ↓</a><a href="HD_ASCII_RENDER_v05.mp4" id="download" download>Scarica MP4 ↗</a></header>
+<header><div class="logo"><svg viewBox="0 0 32 32" style="stroke-width:4"><path d="M16 0V32M0 16H32M5 5L27 27M5 27L27 5"/></svg><a href="./">HIDEDESIGN</a></div><small class="wide"> / &nbsp; STORYBOARD</small><a class="push" href="#indice">Scene ↓</a><a href="HD_ASCII_RENDER_v06.mp4" id="download" download>Scarica MP4 ↗</a></header>
 <main>
-<div class="switch"><a aria-current="page" href="#player">Trailer / 0.5.0</a><a href="#performance">Confronta IPR ↓</a><a href="#indice">19 modelli ↓</a><a class="push" href="installazione.html">Installazione ↗</a><a href="guida.html">Manuale ↗</a><a style="color:var(--accent)" href="HD_ASCII_RENDER_latest.zip" download="HD_ASCII_RENDER_v0.5.0.zip">Scarica ZIP v0.5.0 ↓</a></div>
+<div class="switch"><a aria-current="page" href="#player">Trailer / 0.6.0</a><a href="#performance">Confronta IPR ↓</a><a href="#indice">Scene ↓</a><a class="push" href="installazione.html">Installazione ↗</a><a href="guida.html">Manuale ↗</a><a href="changelog.html">Changelog ↗</a><a href="trailer-v05.html">Trailer v0.5.0 ↗</a><a style="color:var(--accent)" href="HD_ASCII_RENDER_latest.zip" download="HD_ASCII_RENDER_v0.6.0.zip">Scarica ZIP v0.6.0 ↓</a></div>
 <div class="row herohead"><h1>HD ASCII Render</h1><small id="meta"></small><button class="cta push" id="start">▶ &nbsp; Guarda il trailer</button></div>
 <section class="work" id="player">
 <div class="stage" id="stage">
@@ -83,46 +83,46 @@ footer{padding:24px 0 46px;border-top:1px solid var(--line);flex-wrap:wrap}
 <div class="row section"><strong>Timeline</strong><small>MIN : SEC : FRAME</small></div>
 <div id="strip"></div>
 <section id="performance" class="compare">
-<div><small class="tag">PERFORMANCE / IPR QUALITY</small><h2>Una posa, tre qualità</h2>
-<p>Durante il movimento l’IPR usa la qualità scelta. Dopo 400 ms senza cambiamenti, Live avvia un render Full. Trascina il cursore per confrontare le due griglie sulla stessa posa.</p>
-<div class="tabs"><button id="draft" aria-pressed="true">Draft</button><button id="interactive" aria-pressed="false">Interactive</button></div>
-<strong id="rays"></strong><small>Frame 5986 · celle da 11 px · 1 campione</small></div>
-<div id="comparison"><img src="board/full.png" alt="IPR Full"><img id="leftImage" src="board/draft.png" alt="IPR Draft"><div id="divider"></div>
+<div><small class="tag">PERFORMANCE / RENDER QUALITY</small><h2>Una posa, tre qualità</h2>
+<p>Confronta Speed e Draft con Full sulla stessa posa. Render Quality applica la scala scelta sia all’IPR sia ai file salvati.</p>
+<div class="tabs"><button id="speed" aria-pressed="true">Speed</button><button id="draft" aria-pressed="false">Draft</button></div>
+<strong id="rays"></strong><small>Celle da 13 px · stessa inquadratura e luce</small></div>
+<div id="comparison"><img src="board/full.png" alt="IPR Full"><img id="leftImage" src="board/speed.png" alt="IPR Speed"><div id="divider"></div>
 <input id="split" type="range" min="0" max="100" value="50" aria-label="Confine del confronto IPR">
-<small id="leftLabel">Draft</small><small>Full · 1920 × 1080</small></div></section>
+<small id="leftLabel">Speed</small><small>Full · 1920 × 1080</small></div></section>
 <section id="indice"><div class="row section"><h2>Indice delle scene</h2><div class="tabs" id="filters"></div></div><div id="grid"></div></section>
-<footer class="row mono"><span class="muted">HIDEDESIGN / HD_ASCII_RENDER</span><span>♫ Phase Array · 120 BPM</span></footer>
+<footer class="row mono"><span class="muted">HIDEDESIGN / HD_ASCII_RENDER</span><span>♫ Pulse Grid · 160 BPM</span></footer>
 </main>
 <script src="board/data.js"></script>
 
 <script>
 {
-const source=film
+const source=trailer
 const $=id=>document.getElementById(id), v=$('video'), scenes=source.scenes,dir='board/'+source.version+'/',pad=n=>String(n).padStart(2,'0')
 const tc=n=>[Math.floor(n/source.fps/60),Math.floor(n/source.fps)%60,n%source.fps].map(pad).join(':')
 const pic=(i,kind='')=>dir+kind+i+'.jpg'
 let index=-1,original=false,current=0,filter='Tutte'
 function quality(mode){
- const draft=mode==='draft',label=draft?'Draft':'Interactive',w=draft?480:960,h=draft?270:540
- $('draft').setAttribute('aria-pressed',draft)
- $('interactive').setAttribute('aria-pressed',!draft)
+ const speed=mode==='speed',label=speed?'Speed':'Draft',w=speed?480:960,h=speed?270:540
+ $('speed').setAttribute('aria-pressed',speed)
+ $('draft').setAttribute('aria-pressed',!speed)
  $('leftImage').src='board/'+mode+'.png'
  $('leftImage').alt='IPR '+label
  $('leftLabel').textContent=label+' · '+w+' × '+h
- const count=(x,y)=>(Math.floor(x/11)*Math.floor(y/11)).toLocaleString('it')
+ const count=(x,y)=>(Math.floor(x/13)*Math.floor(y/13)).toLocaleString('it')
  $('rays').textContent=count(w,h)+' raggi / '+count(1920,1080)+' in Full'
 }
+$('speed').onclick=()=>quality('speed')
 $('draft').onclick=()=>quality('draft')
-$('interactive').onclick=()=>quality('interactive')
 $('split').oninput=e=>{
  const x=e.target.value
  $('divider').style.left=x+'%'
  $('leftImage').style.clipPath='inset(0 '+(100-x)+'% 0 0)'
 }
-quality('draft')
+quality('speed')
 v.src=$('download').href=source.movie
 
-$('meta').textContent='V 0.5.0   /   1920 × 1080   /   '+source.fps+' FPS   /   '+source.frames/source.fps+' S'
+$('meta').textContent='V 0.6.0   /   1920 × 1080   /   '+source.fps+' FPS   /   '+source.frames/source.fps+' S'
 $('seek').max=source.frames-1
 $('strip').style.gridTemplateColumns='repeat('+scenes.length+',minmax(96px,1fr))'
 $('duration').textContent=tc(source.frames)
@@ -136,13 +136,10 @@ function show(i){
  $('raw').disabled=!s.raw
  const rows=[['Intervallo',tc(s.start)+' – '+tc(s.end)],['Durata',((s.end-s.start)/source.fps).toLocaleString('it')+' s']]
  if(i>0&&i<scenes.length-1)rows.push(['Cella',p.cell+' px'])
- if(s.group==='Performance') rows.push(['Griglia IPR',['1920 × 1080','960 × 540','480 × 270'][p.ipr_quality]],['Glow','GPU OpenCL'])
- else if(s.group==='Lighting'){rows.push(['Palette','Scene RGB'],['Illuminazione',p.light_mode?'3 luci OBJ':'Direzionale']);if(p.light_mode)rows.push(['Half Distance',p.light_half])}
- else if(s.group==='Transizione')rows.push(['Maschera','Depth'],['Mix','0 → 1'])
- else if(s.caption)rows.push(['Dettaglio',s.caption])
- const options=[null,['Palette','Ember'],['Palette','Dracula'],['Palette','Monokai'],['Palette','Nord'],['Ciclo',p.cycle_speed+' cambi/s'],['Diametro',p.dot_size*100+'%'],['Colore scena',Math.round(p.bloom_rgb*100)+'%'],['Diametro',p.point_size*100+'%'],['Pixel',p.bit_scale+' px'],['Riquadri max',p.scan_boxes]]
- if(options[i])rows.push(options[i])
- if(p.motion_blur)rows.push(p.blur_mode<2?['Otturatore',p.shutter_angle+'°']:['Scia',p.trail_frames+' frame'],['Campioni',p.motion_samples])
+ if(s.caption)rows.push(['Dettaglio',s.caption])
+ if(p.light_mode)rows.push(['Illuminazione','3 luci OBJ'])
+ if(p.cycle_letters)rows.push(['Ciclo',p.cycle_speed+' cambi/s'])
+ if(p.shading_mode===14)rows.push(['Wind',p.dis_wind])
  $('details').replaceChildren()
  for(const [k,a] of rows){
    const dt=document.createElement('dt'),dd=document.createElement('dd')
@@ -225,3 +222,4 @@ const initial=Number(location.hash.match(/^#scena-(\d+)$/)?.[1])-1
 select(scenes[initial]?initial:0)
 }
 </script></html>
+

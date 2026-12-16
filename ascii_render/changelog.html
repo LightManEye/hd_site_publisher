@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog di HD ASCII Render · HIDEDESIGN</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f4ef;--muted:#bcbbbb;--line:#393939;--accent:#ff662f}
+body{background:#121313;color:var(--ink);margin:0;font:17px/1.6 Arial,sans-serif}
+.wrap{width:min(920px,90%);margin:auto}
+nav{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;padding:25px 0;border-bottom:1px solid var(--line);font-size:15px}
+a{color:inherit;text-underline-offset:5px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.brand{font-weight:bold;margin-right:auto}
+h1,h2,h3{line-height:1.13}
+h1{font-size:clamp(2rem,7vw,5rem);letter-spacing:-.06em;margin:1.1em 0 .7em}
+section{padding:1.45rem 0;border-top:1px solid var(--line)}
+h2{color:var(--accent);font:1.25rem Consolas,monospace;margin:0 0 1.2rem}
+h3{font-size:1.1rem;margin:1.5rem 0 .5rem}
+ul{margin:0;padding:0 0 0 1.25rem;color:var(--muted)}
+li{margin:.48rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="HD ASCII Render">
+<a class="brand" href="./">HIDEDESIGN · HD ASCII Render</a>
+<a href="guida.html">Guida</a>
+<a href="installazione.html">Installazione</a>
+</nav>
+<main>
+<h1>Changelog di HD ASCII Render</h1>
+<section>
+<h2>v0.6.0</h2>
+<h3>Rendering e performance</h3>
+<ul>
+<li>Con NVIDIA Warp disponibile, il renderer riutilizza le mesh compatibili già caricate sulla GPU. Durante le trasformazioni degli oggetti invia le matrici aggiornate. Le celle sensibili alla precisione numerica vengono ricontrollate con Houdini.</li>
+<li>Lo ZIP include i kernel CUDA compilati. Il percorso CUDA richiede l’installazione separata di Warp 1.20.1 e una GPU NVIDIA compatibile. Il percorso CPU resta disponibile.</li>
+<li>Compute Device riunisce in un solo controllo la scelta del dispositivo. Auto, CPU e GPU si applicano ai raggi e al Glow quando il relativo backend è disponibile. Il disegno dei caratteri rimane sulla CPU.</li>
+<li>Cache RAM e Glow VRAM sono affiancati e hanno budget indipendenti. Entrambi offrono 256, 512, 1024, 2048 e 4096 MiB, con 256 MiB come valore predefinito.</li>
+<li>Render Quality imposta la risoluzione di IPR e file con Full al 100%, Draft al 50% e Speed al 25% per asse. Le scene esistenti conservano la scala della precedente scelta IPR.</li>
+</ul>
+<h3>Interazione e shading</h3>
+<ul>
+<li>Durante il play, l’IPR segue gli eventi della timeline e riunisce gli aggiornamenti in attesa sul fotogramma più recente. Con Live attivo, dopo Stop riprende a rilevare le modifiche a luci e shading.</li>
+<li>In Disintegration, Wind parte da 10 e lo slider va da −10 a 50. La migrazione conserva valori personalizzati ed espressioni.</li>
+<li>La shelf mostra Create ASCII ROP. Il numero di versione è nel titolo di HD ASCII IPR.</li>
+</ul>
+<h3>Trailer di lancio</h3>
+<ul>
+<li>Montaggio Full HD a 60 fps con nove capitoli da tre secondi, transizioni glitch e strobo e una colonna sonora retrobit originale a 160 BPM.</li>
+</ul>
+</section>
+<section>
+<h2>v0.5.0</h2>
+<ul>
+<li>Scene Lights (Point) somma la luce diffusa delle sorgenti OBJ attive. Manual mantiene una direzione globale impostata nel ROP.</li>
+</ul>
+</section>
+<section>
+<h2>v0.4.0</h2>
+<ul>
+<li>Aggiunta la scheda Performance con qualità IPR adattiva, statistiche e controlli dedicati al Glow.</li>
+</ul>
+</section>
+<section>
+<h2>v0.3.0</h2>
+<ul>
+<li>Introdotti 19 modelli di shading, transizioni fra modelli, accelerazione OpenCL per il Glow e un catalogo interattivo degli effetti.</li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>
