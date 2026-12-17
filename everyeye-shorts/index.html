@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everyeye Shorts · Guida a Codex e CapCut</title>
+<meta name="description" content="Installa la skill Everyeye Shorts, collega CapCut a Codex e prepara un montaggio verticale su macOS o Windows.">
+<meta name="theme-color" content="#131521">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;color:#171923;background:#f6f5f0;font:17px/1.55 system-ui,-apple-system,sans-serif}
+:root{--ink:#131521;--lime:#d7ff55;--line:#d6d6d1}
+a{color:inherit;text-underline-offset:4px}button,a{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #ee6d35;outline-offset:4px}
+.wrap{width:min(1120px,90%);margin:auto}header{background:var(--ink);color:white}
+nav,.row,.logo,.tabs,.bar,footer .wrap{display:flex;align-items:center}nav,.bar,footer .wrap{justify-content:space-between}nav{padding:24px 0;border-bottom:1px solid #333541;font-size:14px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}.row{gap:26px}.logo{gap:10px;font-weight:900;font-size:19px;letter-spacing:-.7px}.logo span{color:var(--lime)}
+.hero{display:grid;grid-template-columns:1.13fr 1fr;gap:4%;align-items:center;padding:66px 0 74px}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.055em;line-height:1.04;font-weight:825}h1{font-size:clamp(48px,5.6vw,78px);margin:18px 0 20px}h1 span{color:var(--lime)}
+.hero p{max-width:490px;color:#c9cbd6;font-size:18px}.tag,.num,.small{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase}.tag{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:9px;font-weight:750;background:var(--lime);padding:15px 20px;text-decoration:none;color:var(--ink);line-height:1.3}
+.btn:hover{background:#eaff9a}.hero .btn{margin:28px 0 12px}.note{font-size:14px;color:#b9bdcc}.art{width:100%;display:block}
+main{max-width:940px;margin:auto;padding:0 24px}section{display:grid;grid-template-columns:70px 1fr;gap:24px;padding:58px 0;border-bottom:1px solid var(--line)}section>div{min-width:0}.num{font-size:17px;background:var(--ink);color:var(--lime);padding:11px 12px;height:fit-content;border-radius:8px;text-align:center}
+h2{font-size:clamp(32px,4.2vw,48px);margin:0 0 18px}h3{font-size:20px;letter-spacing:-.5px;line-height:1.3;margin:25px 0 10px}
+main p,li{color:#434550}strong,b{color:#141722}ol,ul{padding-left:23px;margin:18px 0}li{margin:9px 0;padding-left:4px}li::marker{font-weight:800}
+.tabs{margin:24px 0 12px;gap:5px;background:#e6e5df;width:fit-content;border-radius:10px;padding:4px}.tabs button{border:0;background:transparent;font-size:15px;border-radius:7px;padding:8px 18px;font-weight:700}.tabs [aria-pressed=true]{color:white;background:var(--ink)}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.apps a{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none}.apps a:hover{border-color:#20232e}.apps b{font-size:19px;display:block;margin-bottom:6px}.apps span{float:right}.apps p,details p,.info{font-size:16px}
+.box{background:#1b1e2c;color:white;border-radius:14px;padding:20px 22px;margin:20px 0}.bar{gap:12px;margin-bottom:14px}.box p{color:#f4f4f6;white-space:pre-wrap;font-size:16px;line-height:1.6}.bar .btn{padding:9px 14px;font-size:14px;min-width:100px}.small{color:#c1c6dc}
+.info{padding:16px 19px;border-left:4px solid #819a19;background:#edf1da;border-radius:0 10px 10px 0;margin-top:18px}
+details{border-top:1px solid var(--line);padding:17px 0}summary{font-weight:730;cursor:pointer}details p{margin:12px 0 0}code{font-size:.92em;overflow-wrap:anywhere}footer{background:var(--ink);color:white;padding:28px 0;font-size:14px}footer .wrap{gap:18px;flex-wrap:wrap}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding:40px 0 30px}.art{max-width:430px;margin:8px auto 20px}.row{gap:12px}nav{font-size:13px}.row a:first-child{display:none}.logo{font-size:16px;gap:5px}.logo svg{width:25px}section{grid-template-columns:1fr;gap:15px;padding:36px 0}.num{width:49px;font-size:14px;padding:6px}.apps{grid-template-columns:1fr}.box{padding:16px}.small{font-size:11px}body{font-size:16px}.hero p{font-size:16px}main{padding:0 5%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="inizio">
+<header><div class="wrap"><nav><a class="logo" href="#inizio"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#d7ff55" d="M6 3H31L26 10H1ZM6 13H25L20 20H1ZM6 23H31L26 30H1Z"/></svg>Everyeye <span>Shorts</span></a><div class="row"><a href="#app">Installazione</a><a href="#mcp">MCP</a><a href="#montaggio">Montaggio</a><a href="#aiuto">Aiuto</a></div></nav>
+<div class="hero"><div><div class="tag">Guida per la redazione · 01</div>
+<h1>Dal girato<br>allo <span>short.</span></h1>
+<p>Configura Codex e CapCut con i tuoi account. Poi apri la cartella dei video e chiedi il montaggio in italiano.</p>
+<a class="btn" href="everyeye-shorts.zip" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2V16M6 10l6 6 6-6M3 16v5h18v-5"/></svg>Scarica Everyeye Shorts</a>
+<div class="note">ZIP · Windows e macOS · Nessuna chiave API</div></div>
+<svg class="art" viewBox="0 0 510 368" role="img" aria-label="Illustrazione della timeline con due clip, un inserto e il parlato">
+<defs><pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#484c61"/></pattern><pattern id="ticks" width="20" height="13" patternUnits="userSpaceOnUse"><path d="M1 0v7" stroke="#828598" stroke-width="2"/></pattern><pattern id="wave" width="79" height="44" patternUnits="userSpaceOnUse"><path stroke="#283314" stroke-width="3" stroke-linecap="round" d="M2 19v6m6-12v18m6-22v26m6-21v16m6-13v10m6-6v3m6-10v16m6-26v36m6-33v30m6-25v20m6-15v10m6-8v6m6-10v14"/></pattern></defs>
+<rect width="510" height="368" fill="url(#grid)"/>
+<g transform="rotate(-5 255 185)"><rect x="30" y="46" width="454" height="285" rx="18" fill="#070812"/><rect x="23" y="38" width="454" height="285" rx="18" fill="#252838" stroke="#505469"/>
+<text x="45" y="71" font-family="monospace" font-size="13" fill="#f3f5ff">00:00:14:03</text><path d="M427 57v15l12-7Z" fill="#d7ff55"/><rect x="45" y="85" width="410" height="15" fill="url(#ticks)"/>
+<rect x="191" y="108" width="183" height="46" rx="7" fill="#ff9779"/><text x="211" y="137" font-size="16" font-family="system-ui" font-weight="800" fill="#291b1c">Copertura</text>
+<g fill="#a89bff"><rect x="45" y="162" width="143" height="62" rx="7"/><rect x="193" y="162" width="112" height="62" rx="7"/><rect x="310" y="162" width="145" height="62" rx="7"/></g>
+<path d="M57 212l36-35 22 22 14-14 29 27ZM207 212l23-24 13 14 23-26 26 36ZM322 212l29-30 20 24 36-32 35 38Z" fill="#6251bc"/>
+<circle cx="150" cy="180" r="8" fill="#ede9ff"/><rect x="45" y="233" width="410" height="48" rx="7" fill="#d7ff55"/><rect x="50" y="235" width="400" height="44" fill="url(#wave)" transform="translate(0 6)"/>
+<path d="M181 76V299" stroke="white" stroke-width="3"/><path d="M170 73h22v13l-11 11-11-11Z" fill="white"/></g>
+<g transform="translate(416 64) rotate(12)"><circle r="49" fill="#d7ff55"/><text y="7" text-anchor="middle" font-family="system-ui" font-weight="900" font-size="24" fill="#131521">9:16</text></g></svg>
+</div></div></header>
+<main>
+<section id="app"><div class="num">01</div><div><h2>Installa le due app</h2>
+<p>Usa il tuo account ChatGPT con accesso a Codex e il tuo account CapCut. Se le app sono già installate, apri entrambe e verifica di essere connesso.</p>
+<div class="tabs" aria-label="Sistema operativo" role="group"><button aria-pressed="true" data-os="win">Windows</button><button aria-pressed="false" data-os="mac">macOS</button></div>
+<p id="osinfo" aria-live="polite">Scarica le versioni per Windows. Apri i programmi di installazione e segui le indicazioni a schermo.</p>
+<div class="apps"><a href="https://chatgpt.com/download/" target="_blank" rel="noopener"><b>ChatGPT con Codex <span>↗</span></b><p>Apri Codex nell’app desktop e accedi con ChatGPT.</p></a><a href="https://www.capcut.com/it-it/tools/desktop-video-editor" target="_blank" rel="noopener"><b>CapCut Desktop <span>↗</span></b><p>Installa l’editor sul computer e apri la libreria locale.</p></a></div>
+<p>La <strong>skill</strong> contiene le regole di montaggio della redazione. Il <strong>plugin MCP</strong> collega Codex ai servizi di CapCut. La possibilità di modificare la timeline locale va verificata sul tuo computer.</p>
+</div></section>
+<section id="mcp"><div class="num">02</div><div><h2>Collega CapCut a Codex</h2>
+<p>Questa configurazione si fa una volta per ogni profilo utente.</p>
+<ol><li><a href="everyeye-shorts.zip" download>Scarica lo ZIP</a> ed estrailo. <span id="extract">Su Windows fai clic destro sul file e scegli “Estrai tutto”.</span></li>
+<li>In Codex apri come progetto locale la cartella che contiene <code>CONFIGURA.md</code>, <code>START.txt</code> e <code>everyeye-shorts</code>.</li>
+<li>Avvia una nuova chat in quel progetto. Copia e invia il messaggio qui sotto.</li></ol>
+<div class="box"><div class="bar"><span class="small">Chat di configurazione</span><button class="btn" data-copy="setup">Copia testo</button></div>
+<p id="setup">Leggi CONFIGURA.md ed esegui la configurazione sul mio computer. Installa per tutti i miei progetti il plugin MCP ufficiale CapCut e la skill everyeye-shorts nel mio profilo. Rileva il sistema operativo e controlla le dipendenze. Guidami nel login e verifica profilo, ricerca di un font e accesso MCP alla timeline locale separatamente. Non caricare video e non creare progetti di prova. Dimmi cosa è pronto e cosa manca.</p></div>
+<p>Quando si apre la pagina ufficiale di CapCut, entra con il tuo account e autorizza il collegamento. Se richiesto, riapri Codex e torna nella stessa cartella. <strong>Non incollare password, codici di accesso, cookie o chiavi in chat.</strong></p>
+<div class="info"><strong>Quando puoi iniziare?</strong> Il test del font conferma l’accesso al catalogo. Per montare direttamente sul computer, Codex deve anche individuare i comandi MCP per le bozze locali. La prima modifica reale servirà a verificare il salvataggio. Se questi comandi mancano, consulta <a href="#aiuto">Aiuto</a>.</div>
+</div></section>
+<section id="montaggio"><div class="num">03</div><div><h2>Apri il girato e monta</h2>
+<p>Apri in Codex la cartella dello short come <strong>nuovo progetto locale</strong>. Può essere sul computer, su un disco esterno o in Dropbox. Assicurati che i file siano scaricati. Puoi cambiare cartella a ogni video senza reinstallare la skill.</p>
+<h3>Primo montaggio</h3>
+<p>Metti nella cartella le riprese e le eventuali immagini o clip di supporto. Se serve, aggiungi al messaggio l’ordine dei file e la durata desiderata.</p>
+<div class="box"><div class="bar"><span class="small">Nuova chat sul girato</span><button class="btn" data-copy="edit">Copia testo</button></div>
+<p id="edit">$everyeye-shorts Monta uno short verticale con i file di questa cartella. Prima verifica il controllo della timeline locale via MCP. Crea un solo progetto modificabile in CapCut Desktop. Togli pause e ripetizioni, aggiungi sottotitoli Comics e coperture contestuali. Mantieni la voce originale. Salva e rileggi la timeline. Esporta MP4 e SRT in EXPORT. Se manca il controllo locale, avvisami prima di cambiare metodo.</p></div>
+<h3>Revisioni</h3><p>Continua nella stessa chat. Conserva i media originali e quelli collegati alla timeline nelle loro cartelle.</p>
+<div class="box"><div class="bar"><span class="small">Esempio di modifica</span><button class="btn" data-copy="rev">Copia testo</button></div>
+<p id="rev">Aggiorna lo stesso progetto locale via MCP. Sostituisci la seconda copertura con una più pertinente e accorcia la pausa finale. Mantieni le modifiche manuali, verifica il risultato e non creare copie nella libreria.</p></div>
+<details><summary>Quali regole applica la skill?</summary><p>Formato 9:16 a 1080 × 1920, 30 fps. Apertura sul volto, coperture da almeno 3 secondi con dissolvenze di 0,3 secondi, zoom lento ogni tre clip, sottotitoli Bangers bianchi e gialli e accenti grafici su una traccia separata. Il pacchetto contiene il font con licenza, tre grafiche, le istruzioni e uno script di controllo.</p></details>
+</div></section>
+<section id="aiuto"><div class="num">04</div><div><h2>Se qualcosa si blocca</h2>
+<details open><summary>CapCut risponde ma la timeline non è accessibile</summary><p>Il plugin ufficiale può offrire solo funzioni remote nella configurazione disponibile. Apri CapCut Desktop e, se esiste, la bozza da modificare. Usa il messaggio di diagnosi qui sotto. Se manca un comando MCP locale, il montaggio diretto resta bloccato. Puoi chiedere a Codex di preparare trascrizione e piano di taglio per l’importazione manuale.</p></details>
+<details><summary>La skill non appare nella nuova chat</summary><p>Riavvia Codex e scrivi <code>$everyeye-shorts</code>. Se non compare, riapri la cartella estratta e chiedi di verificare la copia in <code>.agents/skills/everyeye-shorts</code> nel tuo profilo utente. Se esiste già una versione personalizzata, conservala prima di aggiornarla.</p></details>
+<details><summary>Servono Python, FFmpeg e Whisper?</summary><p>Per copiare la skill bastano gli strumenti del sistema. Python 3.9 o successivo serve per lo script di controllo incluso. Per i flussi locali Codex può richiedere FFmpeg con FFprobe, supporto ai sottotitoli ASS e Whisper con un modello multilingue. Chiedi a Codex di verificare e installare solo ciò che manca con il tuo consenso. Il pacchetto non include questi programmi. <a href="https://www.python.org/downloads/">Python</a> · <a href="https://ffmpeg.org/download.html">FFmpeg</a> · <a href="https://github.com/openai/whisper">Whisper</a></p></details>
+<details><summary>Il login è scaduto o il plugin non compare</summary><p>Riapri la cartella di configurazione e riprendi la prima chat. Se il computer è gestito dalla redazione, verifica con l’amministratore che i plugin siano abilitati. Consulta la <a href="https://www.capcut.com/it-it/mcp/chatgpt">guida ufficiale CapCut per Codex</a>.</p></details>
+<div class="box"><div class="bar"><span class="small">Diagnosi senza modifiche</span><button class="btn" data-copy="check">Copia testo</button></div>
+<p id="check">Controlla la skill everyeye-shorts e il plugin capcut_creation. Verifica il mio profilo e cerca un font. Mostrami quali strumenti MCP permettono di leggere, modificare e salvare bozze locali in CapCut Desktop. Prova solo la lettura locale. Distingui ciò che funziona da ciò che non hai verificato. Non modificare la timeline, non inviare file e non mostrare credenziali.</p></div>
+<p class="note" style="color:#505362" id="status" role="status"></p></div></section>
+</main><footer><div class="wrap"><span>Everyeye Shorts · Guida della redazione</span><a href="#inizio">Torna in alto ↑</a></div></footer>
+<script>
+function choose(os){
+const mac=os==='mac';
+document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));
+document.getElementById('osinfo').textContent=mac?'Scarica le versioni per macOS. Apri i file scaricati e, se richiesto, trascina le app in Applicazioni.':'Scarica le versioni per Windows. Apri i programmi di installazione e segui le indicazioni a schermo.';
+document.getElementById('extract').textContent=mac?'Sul Mac fai doppio clic sul file ZIP nel Finder.':'Su Windows fai clic destro sul file e scegli “Estrai tutto”.';
+}
+choose(/Mac/.test(navigator.platform)?'mac':'win');
+document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>choose(b.dataset.os));
+document.querySelectorAll('[data-copy]').forEach(b=>{b.onclick=async()=>{
+const p=document.getElementById(b.dataset.copy);
+try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copiato ✓'}
+catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(p);sel.removeAllRanges();sel.addRange(r);b.textContent='Copia con Ctrl/Cmd+C'}
+clearTimeout(b.timer);b.timer=setTimeout(()=>b.textContent='Copia testo',3800)
+}});
+</script></body></html>
