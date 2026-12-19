@@ -4,7 +4,41 @@
 </style>
 </head><body><main><small>Everyeye &nbsp; / &nbsp; Ricerca vocale &nbsp; / &nbsp; Mac M4 Max 36 GB</small><h1>La voce di Alessio</h1>
 <p>Fish S2 Pro, Qwen3-TTS e Fish Drama 3. Confronti prima e dopo gli interventi, registrazioni originali e letture di God of War Laufey.</p>
-<nav><a href="#risultati">Risultati</a><a href="#prove">Ascolti brevi</a><a href="#laufey">Laufey</a><a href="#cal">Calibrazione</a><a href="#metodo">Metodo</a></nav>
+<nav><a href="#tempi">Tempi e procedura</a><a href="#risultati">Risultati</a><a href="#prove">Ascolti brevi</a><a href="#laufey">Laufey</a><a href="#cal">Calibrazione</a><a href="#metodo">Metodo</a></nav>
+<section id="tempi"><small>Macchina, tempi e procedura</small><h2>Quanto tempo serve per rifare la prova?</h2>
+<p>Con le registrazioni già selezionate, sul nostro <strong>MacBook Pro con Apple M4 Max</strong> sono bastati circa <strong>31 minuti</strong> per allenare Fish V2 e generare una lettura di Laufey in Q8. È la somma di due fasi misurate separatamente. Una volta salvato l’adattatore, per ogni nuovo testo serve solo la sintesi.</p>
+<div class="grid"><div class="tile"><small>Computer</small><b>36 GB unificati</b>CPU a 14 core e GPU a 32 core. Elaborazione locale con MLX e Metal.</div>
+<div class="tile"><small>Allenamento Fish V2</small><b>26 min 36 s</b>Un passaggio su 1.082 clip, circa 1 ora e 49 minuti di voce.</div>
+<div class="tile"><small>Sintesi Fish V2 · Q8</small><b>4 min 17 s</b>Per produrre 4 min 48 s di audio, divisi in 35 passaggi.</div></div>
+<p><strong>Per il confronto completo di Fish abbiamo impiegato circa 1 ora e 11 minuti.</strong> L’intervallo va dall’avvio della preparazione V2 alla fine dei test brevi e lunghi su V1 e V2 a tre precisioni. Include l’allenamento V2. La raccolta delle fonti, la revisione delle clip, l’allenamento iniziale V1 e le rifiniture successive restano fuori da questo intervallo. Il tempo totale del progetto non è stato registrato.</p>
+<h3>Tempi per modello</h3>
+<div class="scroll"><table><thead><tr><th>Configurazione</th><th>Allenamento V1</th><th>Allenamento V2</th><th>Sintesi Laufey V1</th><th>Sintesi Laufey V2</th></tr></thead><tbody>
+<tr><td>Fish S2 Pro · Q4</td><td rowspan="3">28 min 12 s</td><td rowspan="3">26 min 36 s</td><td>3 min 19 s</td><td>3 min 34 s</td></tr>
+<tr><td>Fish S2 Pro · Q8</td><td>6 min 11 s</td><td>4 min 17 s</td></tr>
+<tr><td>Fish S2 Pro · 16 bit</td><td>6 min 56 s</td><td>7 min 09 s</td></tr>
+<tr><td>Qwen3-TTS · 0,6B</td><td>10 min 54 s</td><td>≈ 2 min 24 s</td><td>2 min 06 s</td><td>2 min 21 s*</td></tr>
+<tr><td>Fish Drama 3</td><td colspan="2">Sola guida vocale</td><td>2 min 44 s</td><td>2 min 30 s</td></tr>
+</tbody></table></div>
+<p class="muted">Fish riutilizza lo stesso adattatore alle tre precisioni per ciascuna versione. I tempi di allenamento provengono dai log del trainer, per Qwen fino all’ultimo aggiornamento registrato. La sintesi somma i tempi dei 35 passaggi di una singola esecuzione, esclusi caricamento iniziale, montaggio e valutazione. *Per Qwen V2 calibrato il tempo riguarda la prima generazione, prima di correggere i due passaggi anomali.</p>
+<h3>Come ripetere l’esperimento</h3>
+<ol style="line-height:1.65;padding-left:1.4em">
+<li><strong>Preparare la voce.</strong> Isolare il parlato di Alessio, togliere duplicati, musica e voci sovrapposte, poi controllare le trascrizioni. Tenere separate le nove clip di prova. Per V2 aggiungere le 131 clip validate alla selezione YouTube.</li>
+<li><strong>Allenare gli adattatori.</strong> Partire dai modelli base e usare un’epoca, rango LoRA 8, alpha 16, batch di una clip, accumulo su due passi e tasso di apprendimento 0,00002. Salvare l’adattatore finale. Per Drama 3 usare solo i campioni guida.</li>
+<li><strong>Generare le letture.</strong> Espandere numeri e sigle, applicare il <a href="lessico.json">lessico delle pronunce</a> e dividere il <a href="lettura.txt">testo preparato</a> in 35 passaggi. Per Fish mantenere la stessa guida e temperatura 0,65. Usare seed 42 per le clip brevi e 42 più l’indice del passaggio, a partire da zero, per il brano.</li>
+<li><strong>Confrontare.</strong> Ripetere le stesse frasi per ogni configurazione. Misurare la somiglianza con la voce originale sulle clip brevi e gli errori di trascrizione con Whisper large-v3-turbo. Per Laufey manca un originale umano, quindi verificare anche a orecchio ritmo e pronuncia.</li>
+</ol>
+<details><summary>Ambiente e comandi del progetto locale</summary>
+<p>macOS 26.7.3 · Python 3.12.13 · MLX 0.33.0 · mlx-audio 0.6.12 · Fish S2 Pro BF16 · trainer MLX alla revisione <code>eff9ba2</code>.</p>
+<p>Eseguire dalla radice di una copia di lavoro con ambiente <code>.venv</code> configurato da <code>requirements.lock</code>, modelli locali, dati V1, validazioni V2, correzioni e testi già pronti. Usare cartelle di destinazione nuove per i checkpoint e le sintesi. Gli script proteggono i checkpoint esistenti e riutilizzano gli audio già presenti. Questa pagina pubblica contiene i risultati e i campioni di ascolto. Il progetto di allenamento e il dataset restano sul Mac.</p>
+<pre style="overflow:auto;padding:16px;background:#10171e;border-radius:10px"><code>source .venv/bin/activate
+# Fish V2 e confronto con V1 a 4, 8 e 16 bit
+python -u v2_train.py --run
+python -u v2_run.py
+
+# Qwen V2, calibrazione e test di Qwen e Drama 3
+python -u altri_train.py
+python -u altri_run.py</code></pre>
+<p>Per ripetere solo la generazione Fish Q8 con il LoRA V2 già disponibile, usare <code style="overflow-wrap:anywhere">python -u v2_generate.py v2 8 long</code>. Lo script genera anche eventuali clip brevi mancanti e salva i passaggi separati.</p></details></section>
 <section id="versioni"><small>Guida alle versioni</small><h2>Da V1 a V2, cosa abbiamo cambiato?</h2>
 <p>Siamo partiti da <strong>951 clip di Alessio su YouTube</strong>. Tra 608 estratti di TikTok e delle live ne abbiamo selezionati 131 per il secondo allenamento, 65 da TikTok e 66 dalle live. Il dataset V2 arriva così a <strong>1.082 clip</strong>.</p>
 <p><strong>Fish S2 Pro · Più registrazioni.</strong> Abbiamo allenato due adattatori LoRA, uno per ciascun dataset, con le stesse impostazioni. Per sentire l’effetto dei nuovi esempi, confronta V1 e V2 a parità di precisione, per esempio Q8. Le sigle Q4, Q8 e 16 bit indicano la precisione del modello usato per generare la voce.</p>
