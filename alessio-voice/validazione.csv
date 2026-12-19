@@ -1,0 +1,25 @@
+﻿gruppo,esito,clip
+live,bordo,177
+live,confidenza,73
+live,confidenza; bordo,80
+live,confidenza; segnale,3
+live,confidenza; segnale; bordo,2
+live,disaccordo ASR,8
+live,disaccordo ASR; senza pause,2
+live,inclusa,66
+live,segnale,3
+live,segnale; bordo,2
+live,senza pause,8
+live,taglio o testo dubbio,29
+live,taglio o testo dubbio; senza pause,3
+live,trascrizione,4
+live,voce; bordo,1
+tiktok,bordo,14
+tiktok,confidenza,20
+tiktok,confidenza; bordo,4
+tiktok,disaccordo ASR,7
+tiktok,inclusa,65
+tiktok,parlanti,2
+tiktok,taglio o testo dubbio,22
+tiktok,trascrizione,9
+tiktok,voce,4
