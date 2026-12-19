@@ -5,6 +5,12 @@
 </head><body><main><small>Everyeye &nbsp; / &nbsp; Ricerca vocale &nbsp; / &nbsp; Mac M4 Max 36 GB</small><h1>La voce di Alessio</h1>
 <p>Fish S2 Pro, Qwen3-TTS e Fish Drama 3. Confronti prima e dopo gli interventi, registrazioni originali e letture di God of War Laufey.</p>
 <nav><a href="#risultati">Risultati</a><a href="#prove">Ascolti brevi</a><a href="#laufey">Laufey</a><a href="#cal">Calibrazione</a><a href="#metodo">Metodo</a></nav>
+<section id="versioni"><small>Guida alle versioni</small><h2>Da V1 a V2, cosa abbiamo cambiato?</h2>
+<p>Siamo partiti da <strong>951 clip di Alessio su YouTube</strong>. Tra 608 estratti di TikTok e delle live ne abbiamo selezionati 131 per il secondo allenamento, 65 da TikTok e 66 dalle live. Il dataset V2 arriva così a <strong>1.082 clip</strong>.</p>
+<p><strong>Fish S2 Pro · Più registrazioni.</strong> Abbiamo allenato due adattatori LoRA, uno per ciascun dataset, con le stesse impostazioni. Per sentire l’effetto dei nuovi esempi, confronta V1 e V2 a parità di precisione, per esempio Q8. Le sigle Q4, Q8 e 16 bit indicano la precisione del modello usato per generare la voce.</p>
+<p><strong>Qwen3-TTS · Una modifica alla volta.</strong> Partendo da V1 abbiamo provato a cambiare solo la temperatura, che regola la variabilità della lettura (<strong>V1 · T 0,5</strong>). Con <strong>V2 · guida V1</strong> abbiamo invece cambiato l’adattatore mantenendo la registrazione di riferimento originale. Per <strong>V2 · calibrato</strong> abbiamo scelto una nuova guida e una temperatura di 0,55 in base alle prove di calibrazione.</p>
+<p><strong>Fish Drama 3 · Una guida diversa.</strong> Abbiamo mantenuto il modello invariato. In Guida V1 gli abbiamo fatto ascoltare un solo esempio di Alessio, in Guida V2 due esempi insieme. La temperatura è rimasta a 0,65.</p>
+<p><strong>Letture di Laufey.</strong> «Storica» conserva la preparazione iniziale del testo. V1 e V2 leggono lo stesso testo con le pronunce riviste. L’edizione extra di Fish Q8 V2 contiene 14 passaggi rigenerati ed è fuori classifica.</p></section>
 <div class="grid" id="leaders"></div>
 <section><small>In sintesi</small><h2>Quale voce ascoltare per prima?</h2>
 <p><strong>Shorts · Qwen V1.</strong> Ottiene il punteggio più alto sulle tre prove storiche e sulle nove clip. A temperatura 0,50 la somiglianza sulle nove clip cambia di meno di 0,001 e la ritrascrizione ha un errore in meno.</p>
